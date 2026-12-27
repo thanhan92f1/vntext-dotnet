@@ -8,7 +8,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
     <PackageId>VnText</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>thanhan92f1</Authors>
     <Description>Vietnamese text and identifier utilities: diacritics removal and slugs (including đ/Đ), NFC/NFD and old/new tone-mark normalisation, a Vietnamese-alphabet IComparer, number and VND amount to words, name splitting and title-casing, and structural validators for tax codes (MST), 12-digit citizen IDs and mobile numbers. No dependencies, trimming and AOT friendly.</Description>
     <PackageTags>vietnamese;vietnam;diacritics;slug;unicode;normalization;collation;number-to-words;validation;tieng-viet</PackageTags>

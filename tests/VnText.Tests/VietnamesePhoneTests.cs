@@ -63,7 +63,9 @@ public class VietnamesePhoneTests
     [InlineData("0921234567", MobileCarrier.Vietnamobile)]
     [InlineData("0991234567", MobileCarrier.Gmobile)]
     [InlineData("0871234567", MobileCarrier.Itel)]
-    [InlineData("0551234567", MobileCarrier.Reddi)]
+    [InlineData("0551234567", MobileCarrier.Wintel)]
+    [InlineData("0521234567", MobileCarrier.Vietnamobile)]
+    [InlineData("0951234567", MobileCarrier.Viettel)]
     public void ReportsTheAllocatedCarrier(string input, MobileCarrier carrier)
     {
         Assert.True(VietnamesePhone.TryParse(input, out PhoneNumberInfo? info));

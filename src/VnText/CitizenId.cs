@@ -66,6 +66,12 @@ public sealed class CitizenIdInfo
 /// </remarks>
 public static class CitizenId
 {
+    // Province codes (Phụ lục I, Thông tư 07/2016/TT-BCA, carried over by Thông tư 59/2021/TT-BCA) and
+    // the century/sex rule (Điều 7, Thông tư 07/2016/TT-BCA), as republished by the Government portal
+    // (https://xaydungchinhsach.chinhphu.vn/cach-nho-12-so-can-cuoc-cong-dan-gan-chip-cuc-de-119220914161814354.htm)
+    // and Báo Quốc tế (https://baoquocte.vn/tra-cuu-ma-63-tinh-thanh-tren-the-can-cuoc-cong-dan-232141.html),
+    // checked 2026-12-28. All 63 rows match Báo Quốc tế; the Government page lists Bắc Giang as 023,
+    // which contradicts Báo Quốc tế and Wikipedia (024), so 024 is kept.
     private static readonly Dictionary<string, string> Provinces = new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["001"] = "Hà Nội",
@@ -135,6 +141,8 @@ public static class CitizenId
 
     /// <summary>Number of province codes known to this library.</summary>
     public static int ProvinceCount => Provinces.Count;
+
+    internal static IReadOnlyDictionary<string, string> ProvinceTable => Provinces;
 
     /// <summary>Returns the province name for a 3-digit code such as <c>"079"</c>, or <see langword="null"/> when unknown.</summary>
     /// <param name="code">The province code.</param>

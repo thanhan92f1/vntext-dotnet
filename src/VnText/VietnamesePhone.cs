@@ -11,7 +11,7 @@ public enum MobileCarrier
     /// <summary>Not a known mobile prefix.</summary>
     Unknown,
 
-    /// <summary>Viettel: 032–039, 086, 096, 097, 098.</summary>
+    /// <summary>Viettel: 032–039, 086, 095, 096, 097, 098.</summary>
     Viettel,
 
     /// <summary>VinaPhone: 081–085, 088, 091, 094.</summary>
@@ -20,17 +20,17 @@ public enum MobileCarrier
     /// <summary>MobiFone: 070, 076–079, 089, 090, 093.</summary>
     MobiFone,
 
-    /// <summary>Vietnamobile: 056, 058, 092.</summary>
+    /// <summary>Vietnamobile: 052, 056, 058, 092.</summary>
     Vietnamobile,
 
     /// <summary>Gmobile: 059, 099.</summary>
     Gmobile,
 
-    /// <summary>iTel: 087.</summary>
+    /// <summary>iTel (Indochina Telecom): 087.</summary>
     Itel,
 
-    /// <summary>Reddi: 055.</summary>
-    Reddi,
+    /// <summary>Wintel (previously Reddi): 055.</summary>
+    Wintel,
 }
 
 /// <summary>A mobile number accepted by <see cref="VietnamesePhone.TryParse(string?, out PhoneNumberInfo?, bool)"/>.</summary>
@@ -76,7 +76,13 @@ public sealed class PhoneNumberInfo
 /// </remarks>
 public static class VietnamesePhone
 {
+    // Mobile prefixes and operators: English Wikipedia, "Telephone numbers in Vietnam", mobile table
+    // (https://en.wikipedia.org/wiki/Telephone_numbers_in_Vietnam), checked 2026-12-28.
     private static readonly Dictionary<string, MobileCarrier> Prefixes = BuildPrefixes();
+
+    // 2018 conversion of 11-digit numbers (15/9/2018–30/6/2019, Bộ TT&TT): VietnamNet, "Bảng tổng hợp
+    // đổi 11 số thành 10 số các nhà mạng" (https://vietnamnet.vn/bang-tong-hop-doi-11-so-thanh-10-so-cac-nha-mang-i375066.html),
+    // checked 2026-12-28; all 21 rows match.
 
     private static readonly Dictionary<string, string> LegacyPrefixes = new Dictionary<string, string>(StringComparer.Ordinal)
     {
@@ -206,6 +212,10 @@ public static class VietnamesePhone
         return true;
     }
 
+    internal static IReadOnlyDictionary<string, MobileCarrier> PrefixTable => Prefixes;
+
+    internal static IReadOnlyDictionary<string, string> LegacyPrefixTable => LegacyPrefixes;
+
     /// <summary>Re-adds the national trunk prefix 0, tolerating "+84 0912…" written with a redundant 0.</summary>
     private static string Trunk(string subscriber)
     {
@@ -215,13 +225,13 @@ public static class VietnamesePhone
     private static Dictionary<string, MobileCarrier> BuildPrefixes()
     {
         var map = new Dictionary<string, MobileCarrier>(StringComparer.Ordinal);
-        Add(map, MobileCarrier.Viettel, "032 033 034 035 036 037 038 039 086 096 097 098");
+        Add(map, MobileCarrier.Viettel, "032 033 034 035 036 037 038 039 086 095 096 097 098");
         Add(map, MobileCarrier.Vinaphone, "081 082 083 084 085 088 091 094");
         Add(map, MobileCarrier.MobiFone, "070 076 077 078 079 089 090 093");
-        Add(map, MobileCarrier.Vietnamobile, "056 058 092");
+        Add(map, MobileCarrier.Vietnamobile, "052 056 058 092");
         Add(map, MobileCarrier.Gmobile, "059 099");
         Add(map, MobileCarrier.Itel, "087");
-        Add(map, MobileCarrier.Reddi, "055");
+        Add(map, MobileCarrier.Wintel, "055");
         return map;
     }
 
