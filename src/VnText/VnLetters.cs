@@ -211,7 +211,7 @@ internal static class VnLetters
             sb.Append(Vowel(row, tone, upper));
             if (leftover != null)
             {
-                sb.Append(leftover.ToString());
+                sb.Append(leftover);
             }
 
             i = j;
