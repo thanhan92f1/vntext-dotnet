@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - name: Check that the tag matches the project version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep -q "<Version>${version}</Version>" src/VnText/VnText.csproj \
+            || { echo "tag ${GITHUB_REF_NAME} does not match <Version> in VnText.csproj"; exit 1; }
+      - name: Test
+        run: dotnet test VnText.sln -c Release
+      - name: Pack (.nupkg + .snupkg)
+        run: dotnet pack src/VnText/VnText.csproj -c Release -o dist
+      - name: Checksums
+        working-directory: dist
+        run: |
+          sha256sum *.nupkg *.snupkg > SHA256SUMS
+          cat SHA256SUMS
+      - name: Release notes from CHANGELOG
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            /^## \[/ { if (found) exit; if (index($0, "## [" v "]") == 1) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "no CHANGELOG entry for ${version}"; exit 1; }
+          cat notes.md
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
