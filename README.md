@@ -35,7 +35,7 @@ The package is built by CI and attached to each
 # after downloading the release assets into ./packages
 cd packages && sha256sum -c SHA256SUMS && cd ..
 dotnet nuget add source "$PWD/packages" --name local-vntext
-dotnet add package VnText --version 0.1.0
+dotnet add package VnText --version 0.1.1
 ```
 
 Or reference the project directly: `dotnet add reference path/to/src/VnText/VnText.csproj`.
@@ -170,6 +170,20 @@ The numbers above are synthetic examples, not real people or companies.
    character by character, not numerically.
 6. **Tone-mark normalisation** only changes words that look like one Vietnamese syllable with
    exactly one tone mark; loanwords and abbreviations are kept as written.
+
+## Data sources
+
+The built-in tables were checked against public sources on 2026-12-28:
+
+| Table | Source |
+| --- | --- |
+| Citizen ID province codes (63) and century/sex digit | Phụ lục I and Điều 7 of Thông tư 07/2016/TT-BCA (kept by Thông tư 59/2021/TT-BCA), as republished by the Government portal ([xaydungchinhsach.chinhphu.vn](https://xaydungchinhsach.chinhphu.vn/cach-nho-12-so-can-cuoc-cong-dan-gan-chip-cuc-de-119220914161814354.htm)) and [Báo Quốc tế](https://baoquocte.vn/tra-cuu-ma-63-tinh-thanh-tren-the-can-cuoc-cong-dan-232141.html). The Government page prints Bắc Giang as 023; Báo Quốc tế and Wikipedia give 024, which is used. |
+| Mobile prefixes and carriers | English Wikipedia, [Telephone numbers in Vietnam](https://en.wikipedia.org/wiki/Telephone_numbers_in_Vietnam), mobile table |
+| 2018 conversion of 11-digit numbers | VietnamNet, [Bảng tổng hợp đổi 11 số thành 10 số các nhà mạng](https://vietnamnet.vn/bang-tong-hop-doi-11-so-thanh-10-so-cac-nha-mang-i375066.html) |
+| Tax code check digit | Weights 31, 29, 23, 19, 17, 13, 7, 5, 3 and N10 = 10 − (sum mod 11), as described by the public checker at [chogia.vn](https://chogia.vn/ma-so-thue/cong-cu/kiem-tra-mst); N1–N10 layout from Thông tư 10/2006/TT-BTC ([caselaw.vn](https://caselaw.vn/van-ban-phap-luat/271216-thong-tu-10-2006-tt-btc-huong-dan-thi-hanh-quyet-dinh-75-1998-qd-ttg-quy-dinh-ve-ma-so-doi-tuong-nop-thue-do-bo-tai-chinh-ban-hanh)). Treating a remainder of 0 (check digit 10) as invalid is this library's choice; no source found covers it. |
+
+The original circular texts on legal databases were not reachable for automated reading, so the
+tables rely on these republications. Corrections with a better source are welcome.
 
 ## Related
 

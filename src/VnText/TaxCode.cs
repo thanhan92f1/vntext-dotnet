@@ -37,7 +37,9 @@ public sealed class TaxCodeInfo
 /// </summary>
 /// <remarks>
 /// The check digit is the tenth digit, N10 = 10 − (31·N1 + 29·N2 + 23·N3 + 19·N4 + 17·N5 + 13·N6 + 7·N7 + 5·N8 + 3·N9) mod 11.
-/// A remainder of 0 would need a check digit of 10, so no valid code exists for those first nine digits.
+/// A remainder of 0 would need a check digit of 10; this library treats such codes as invalid (no public
+/// source found covers that case). Formula as described by https://chogia.vn/ma-so-thue/cong-cu/kiem-tra-mst,
+/// checked 2026-12-28.
 /// This is a structural check only: it does not tell whether the code was ever issued or is still active.
 /// </remarks>
 public static class TaxCode
